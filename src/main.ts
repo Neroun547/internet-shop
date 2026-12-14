@@ -11,8 +11,6 @@ const cors = require("cors");
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(MainModule);
 
-  argon2.hash("1234567").then(data => console.log(data))
-
   app.useStaticAssets(resolve( "static"));
 
   app.use(cors());
