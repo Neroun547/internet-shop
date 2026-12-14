@@ -1,7 +1,7 @@
 import { Controller, Get, NotFoundException, Param, ParseIntPipe, Query } from "@nestjs/common";
 import {ArticlesService} from "./service/articles.service";
 import { readFile } from "fs/promises";
-import { resolve } from "path";
+import { resolveArticlePath } from "../common/article-file";
 
 @Controller()
 export class ArticlesController {
@@ -16,8 +16,13 @@ export class ArticlesController {
 
     @Get(":article")
     async getArticleByFileName(@Param("article") article: string) {
+        const path = resolveArticlePath(article);
+
+        if(!path) {
+            throw new NotFoundException();
+        }
         try {
-            const data = await readFile(resolve("views/articles/articles/" + article), "utf8");
+            const data = await readFile(path, "utf8");
 
             return data.toString();
         } catch(e) {
